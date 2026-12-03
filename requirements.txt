@@ -1,0 +1,30 @@
+# Puck runtime dependencies.
+#
+# This is the CPU-capable install. It works everywhere, but transcription
+# runs on the CPU, which is roughly 15x slower than the GPU path - fine for
+# trying the app out, too slow to live in.
+#
+# For the GPU path you also need the CUDA libraries, which are NOT pulled in
+# by faster-whisper or ctranslate2 and have to be asked for by name:
+#
+#     pip install -r requirements-cuda.txt
+#
+# setup.cmd picks the right one for you by looking for an NVIDIA GPU.
+#
+# Versions are floors, not pins - these are the versions the app was built
+# and tested against on Python 3.12.
+
+faster-whisper>=1.2.1     # the engine; pulls in ctranslate2, av, tokenizers, onnxruntime
+sounddevice>=0.5.6        # microphone capture
+numpy>=2.0                # audio buffers, RMS, level metering
+pynput>=1.8.2             # global hotkey, and the synthetic Ctrl+V that pastes
+pyperclip>=1.11.0         # clipboard save/restore around the paste
+pystray>=0.19.5           # tray icon
+pillow>=12.0              # renders the tray glyph and the puck's mark
+
+# Only used by the autostart shortcut in vfsettings.py, and only on Windows.
+pywin32>=306; sys_platform == "win32"
+
+# tkinter is not on PyPI - it ships with python.org and Homebrew builds of
+# Python. If `import tkinter` fails, the Python install is missing Tk rather
+# than the app missing a dependency.

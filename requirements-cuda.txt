@@ -1,0 +1,19 @@
+# Puck with the GPU path enabled. Windows/Linux with an NVIDIA card.
+#
+#     pip install -r requirements-cuda.txt
+#
+# This adds ~2GB of CUDA libraries on top of the base install. That is not a
+# mistake - the nvidia-* wheels are most of the install size, and they are the
+# difference between transcription in half a second and transcription in eight.
+#
+# These are deliberately explicit. Neither faster-whisper nor ctranslate2
+# declares them, so `pip install faster-whisper` alone gives you a working but
+# CPU-only setup, and puck.py:85-92 quietly falls back to cpu/int8 without
+# ever telling you why it feels slow. vfcore.register_cuda_dlls() expects to
+# find these inside the venv.
+
+-r requirements.txt
+
+nvidia-cublas-cu12>=12.9      # BLAS kernels ctranslate2 links against
+nvidia-cudnn-cu12>=9.0        # the convolution/attention primitives
+nvidia-cuda-nvrtc-cu12>=12.9  # runtime kernel compilation

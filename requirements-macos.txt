@@ -1,0 +1,15 @@
+# Extra dependencies for the macOS build. Install on top of requirements.txt:
+#
+#     pip install -r requirements.txt -r requirements-macos.txt
+#
+# mlx-whisper is the reason this file exists. ctranslate2 has no Metal backend,
+# so without it faster-whisper falls back to cpu/int8 and a 4-second dictation
+# takes ~3.5s to come back instead of ~1.4s. Puck still runs without it -
+# vfwhisper.attempts() keeps cpu/int8 underneath - just too slowly to live in.
+mlx-whisper>=0.4.3; sys_platform == "darwin"
+
+# The window, focus and key-state calls in vfplatform.py. pynput pulls most of
+# these in already; naming them means the port does not depend on that.
+pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin"
+pyobjc-framework-Quartz>=10.0; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices>=10.0; sys_platform == "darwin"

@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+
+# local machine state, not portable between installs
+config.json
+# the user's family, clients and colleagues, one per line
+names.txt
+# *.log rather than puck.log: renaming the app once already
+# un-ignored the old voiceflow.log and staged 782 lines of
+# dictation history. A glob cannot be outrun by a rename.
+*.log
+*.out
+*.err
+*.wav
+# Generated at install by `python vfmark.py`. Committing either would make a
+# second drawing of the mark, free to drift from vfmark's.
+*.ico
+puck*.png
