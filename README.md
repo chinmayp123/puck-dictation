@@ -18,6 +18,12 @@ which; see the table below.
 Python 3.10 or newer, either platform. Setup detects the machine and installs
 what suits it.
 
+**Get the code** first. Clone it, or press the green **Code** button above,
+choose **Download ZIP**, and unzip it anywhere you like; Git is not required.
+
+    git clone https://github.com/chinmayp123/puck-dictation.git
+    cd puck-dictation
+
 **Windows** — double-click `setup.cmd`, or run it from a terminal:
 
     setup.cmd
